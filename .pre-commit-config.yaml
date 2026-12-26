@@ -10,6 +10,12 @@ repos:
   hooks:
   - id: pretty-format-yaml
     args: [--autofix]
+- repo: https://github.com/mxr/mirrors-arbitre
+  rev: b55449a0754b438074f9b5fdc65b40faa032282d  # frozen: v3.1.0
+  hooks:
+  - id: arbitre
+    args: [--profile=correctness, --fix]
+    additional_dependencies: [shellcheck-py==0.12.0.1]
 - repo: https://github.com/mxr/mirrors-shfmt
   rev: d9cadc6b4b869ea9bde2640320c32b0c23986c04  # frozen: v3.15.0
   hooks:
@@ -21,11 +27,6 @@ repos:
     args: [--assume-in-merge]
   - id: end-of-file-fixer
   - id: trailing-whitespace
-- repo: https://github.com/rhysd/actionlint
-  rev: 914e7df21a07ef503a81201c76d2b11c789d3fca  # frozen: v1.7.12
-  hooks:
-  - id: actionlint
-    additional_dependencies: [github.com/wasilibs/go-shellcheck/cmd/shellcheck@v0.12.0]
 - repo: https://github.com/shellcheck-py/shellcheck-py
   rev: 8dc88d495a00d8777322d609d3bbeb32fe16bfda  # frozen: v0.12.0.1
   hooks:
